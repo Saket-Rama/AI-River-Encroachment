@@ -100,7 +100,7 @@ def detect_encroachment(
             metric_crs = estimate_metric_crs(preprocessed.crs, preprocessed.bounds_wgs84)
             built_m = builtup_gdf.to_crs(metric_crs)
             bound_m = official_gdf.to_crs(metric_crs)
-            protected_union = bound_m.geometry.unary_union
+            protected_union = bound_m.geometry.union_all()
             intersections = built_m.geometry.intersection(protected_union)
             valid_hits = intersections[~intersections.is_empty].copy()
             if not valid_hits.empty:
@@ -120,7 +120,7 @@ def detect_encroachment(
                 metric_crs = estimate_metric_crs(preprocessed.crs, preprocessed.bounds_wgs84)
                 river_m = river_gdf.to_crs(metric_crs)
                 built_m = builtup_gdf.to_crs(metric_crs)
-                buffer_geom = river_m.geometry.buffer(protection_buffer_m).unary_union
+                buffer_geom = river_m.geometry.buffer(protection_buffer_m).union_all()
                 intersections = built_m.geometry.intersection(buffer_geom)
                 valid_hits = intersections[~intersections.is_empty].copy()
                 if not valid_hits.empty:
@@ -138,7 +138,7 @@ def detect_encroachment(
             else:
                 # Non-georeferenced image: pixel-space buffer around segmented river
                 buffer_px = max(8, int(min(preprocessed.height, preprocessed.width) * 0.04))
-                buffer_geom = river_gdf.geometry.buffer(buffer_px).unary_union
+                buffer_geom = river_gdf.geometry.buffer(buffer_px).union_all()
                 intersections = builtup_gdf.geometry.intersection(buffer_geom)
                 valid_hits = intersections[~intersections.is_empty].copy()
                 if not valid_hits.empty:

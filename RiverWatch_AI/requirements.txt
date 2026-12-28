@@ -1,0 +1,22 @@
+# Layer 2 - Application & Web Framework
+Flask>=3.0.3,<4.0.0
+Flask-WTF>=1.2.1,<2.0.0
+Flask-Limiter>=3.8.0,<4.0.0
+python-dotenv>=1.0.1,<2.0.0
+argon2-cffi>=23.1.0,<24.0.0
+PyMySQL>=1.1.1,<2.0.0
+cryptography>=43.0.0,<45.0.0
+
+# Layer 3 - AI, Computer Vision & Geospatial Processing
+tensorflow>=2.16.1,<2.19.0
+numpy>=1.26.4,<2.1.0
+opencv-python-headless>=4.10.0.84,<5.0.0
+Pillow>=10.4.0,<12.0.0
+rasterio>=1.3.10,<1.5.0
+geopandas>=1.0.0,<1.2.0
+shapely>=2.0.4,<2.2.0
+pyproj>=3.6.1,<3.8.0
+
+# Report Generation & Testing
+reportlab>=4.2.0,<5.0.0
+pytest>=8.3.0,<9.0.0

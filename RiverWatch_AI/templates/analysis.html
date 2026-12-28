@@ -1,0 +1,132 @@
+{% extends "_base.html" %}
+{% block title %}Satellite Image Analysis{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="mb-24">
+    <span class="badge badge--primary">GIS Analysis Console</span>
+    <h1 class="mt-8 text-32">Satellite Imagery Upload &amp; Risk Analysis</h1>
+    <p class="text-secondary mt-8">
+      Upload Sentinel-2 GeoTIFF or high-resolution optical river imagery for U-Net segmentation,
+      encroachment screening, and preliminary flood vulnerability assessment.
+    </p>
+  </div>
+
+  <div id="systemReadinessBanner" class="alert alert--info mb-24">
+    Checking trained U-Net model (`models/unet_model.keras`) and supporting GIS dataset availability...
+  </div>
+
+  <div id="analysisErrorBox" class="alert alert--error mb-24 hidden" role="alert"></div>
+
+  <div class="analysis-grid">
+    <!-- Left Column: Image Upload & Preview -->
+    <section class="card">
+      <div class="card__header">
+        <div>
+          <h2 class="card__title">1. Satellite Image Upload</h2>
+          <p class="card__desc">Supported formats: GeoTIFF (.tif, .tiff), PNG (.png), JPEG (.jpg, .jpeg) up to 50 MB.</p>
+        </div>
+        <span class="badge badge--secondary">Validated Ingestion</span>
+      </div>
+
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload satellite image">
+        <div class="fw-600 text-16">Drag and drop satellite image here</div>
+        <p class="text-14 text-secondary mt-8">or click to browse local GeoTIFF / optical imagery files</p>
+        <input id="satelliteInput" type="file" accept=".tif,.tiff,.png,.jpg,.jpeg" class="hidden" />
+      </div>
+
+      <div id="fileMetaBar" class="mt-16 hidden">
+        <div class="alert alert--info">
+          <strong id="fileNameText"></strong>
+          <span id="fileDetailsText" class="text-12 text-secondary" style="display:block; margin-top:4px;"></span>
+        </div>
+      </div>
+
+      <div id="imagePreviewBox" class="preview-box hidden">
+        <img id="imagePreviewEl" src="" alt="Uploaded satellite image preview" />
+      </div>
+    </section>
+
+    <!-- Right Column: Locality Parameters, Controls & Progress -->
+    <aside class="card">
+      <div class="card__header">
+        <div>
+          <h2 class="card__title">2. Assessment Controls</h2>
+          <p class="card__desc">Specify target locality and rainfall intensity scenario before launching analysis.</p>
+        </div>
+      </div>
+
+      <form id="analysisForm" novalidate>
+        <div class="form-group mb-16">
+          <label for="localityInput" class="form-label">Locality / River Corridor Name *</label>
+          <input
+            id="localityInput"
+            name="locality"
+            type="text"
+            class="input"
+            placeholder="e.g., Yamuna Floodplain Sector-4, Delhi"
+            required
+          />
+          <span class="form-helper">Used to match historical flood records and label the official assessment report.</span>
+        </div>
+
+        <div class="form-group mb-24">
+          <label for="rainfallSelect" class="form-label">Rainfall Intensity Scenario</label>
+          <select id="rainfallSelect" name="rainfall_scenario" class="select">
+            <option value="Low">Low — Seasonal Baseline (&lt; 25 mm/day)</option>
+            <option value="Moderate" selected>Moderate — Monsoon Moderate (25–75 mm/day)</option>
+            <option value="Heavy">Heavy — Cloudburst Alert (75–150 mm/day)</option>
+            <option value="Extreme">Extreme — Cyclonic / Spillway (&gt; 150 mm/day)</option>
+          </select>
+        </div>
+
+        <button id="analyzeBtn" type="submit" class="btn btn--primary btn--lg" style="width: 100%;" disabled>
+          Analyze Image
+        </button>
+      </form>
+
+      <div id="progressPanel" class="mt-24 hidden">
+        <div class="fw-600 text-14">Processing Pipeline Status</div>
+        <div class="progress-steps">
+          <div id="stepPreprocess" class="progress-step"><span>1. Image Validation &amp; Preprocessing</span><span>Pending</span></div>
+          <div id="stepSegment" class="progress-step"><span>2. U-Net Land-Cover Segmentation</span><span>Pending</span></div>
+          <div id="stepEncroach" class="progress-step"><span>3. Protection Boundary Intersection</span><span>Pending</span></div>
+          <div id="stepFlood" class="progress-step"><span>4. Flood Vulnerability &amp; PDF Report</span><span>Pending</span></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Recent Permitted History -->
+  <section class="card mt-32">
+    <div class="card__header">
+      <div>
+        <h2 class="card__title">Recent Analysis Records</h2>
+        <p class="card__desc">Select any prior assessment to review overlays, risk statistics, and PDF reports.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Locality</th>
+            <th>Submitted By</th>
+            <th>Date</th>
+            <th>Pipeline Status</th>
+            <th>Verification</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="historyTableBody">
+          <tr><td colspan="7" class="text-secondary">Loading analysis history...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/analysis.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,163 @@
+{% extends "_base.html" %}
+{% block title %}Administrator Console{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="mb-24" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px;">
+    <div>
+      <span class="badge badge--primary">Administrator Governance</span>
+      <h1 class="mt-8 text-32">Access Control, Audit Logs &amp; Analysis Oversight</h1>
+      <p class="text-secondary mt-8">Provision government employee accounts, manage role permissions, and inspect system activity.</p>
+    </div>
+    <button id="openCreateUserBtn" type="button" class="btn btn--primary">+ Provision Employee Account</button>
+  </div>
+
+  <div id="adminAlert" class="alert hidden mb-24"></div>
+
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab-btn is-active" data-tab="usersTab">Authorized Users</button>
+    <button type="button" class="tab-btn" data-tab="logsTab">Employee Activity Logs</button>
+    <button type="button" class="tab-btn" data-tab="analysesTab">All Analysis Records</button>
+  </div>
+
+  <!-- Tab 1: Users -->
+  <section id="usersTab" class="card">
+    <div class="card__header">
+      <div>
+        <h2 class="card__title">Employee &amp; Administrator Accounts</h2>
+        <p class="card__desc">Only active accounts provisioned here can authenticate into RiverWatch AI.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Employee ID</th>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Controls</th>
+          </tr>
+        </thead>
+        <tbody id="adminUsersBody">
+          <tr><td colspan="7" class="text-secondary">Loading accounts...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Tab 2: Activity Logs -->
+  <section id="logsTab" class="card hidden">
+    <div class="card__header">
+      <div>
+        <h2 class="card__title">Employee Activity Audit Trail</h2>
+        <p class="card__desc">Immutable record of logins, satellite analyses, verifications, report downloads, and account updates.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Log ID</th>
+            <th>Employee</th>
+            <th>Role</th>
+            <th>Action</th>
+            <th>Timestamp</th>
+          </tr>
+        </thead>
+        <tbody id="adminLogsBody">
+          <tr><td colspan="5" class="text-secondary">Loading activity logs...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Tab 3: Analyses -->
+  <section id="analysesTab" class="card hidden">
+    <div class="card__header">
+      <div>
+        <h2 class="card__title">Department-Wide Analysis Records</h2>
+        <p class="card__desc">Review past runs, pipeline availability states, and field verification statuses.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Locality</th>
+            <th>Analyst</th>
+            <th>Department</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Verification</th>
+            <th>Inspect</th>
+          </tr>
+        </thead>
+        <tbody id="adminAnalysesBody">
+          <tr><td colspan="8" class="text-secondary">Loading analysis records...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<!-- Provision Employee Modal -->
+<div id="createUserModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="card__header">
+      <div>
+        <h3 id="modalTitle" class="card__title">Provision Employee Account</h3>
+        <p class="card__desc">Create a new administrator-authorized account.</p>
+      </div>
+      <button id="closeModalBtn" type="button" class="btn btn--secondary btn--sm">Close</button>
+    </div>
+
+    <div id="modalErrorBox" class="alert alert--error hidden mb-16"></div>
+
+    <form id="createUserForm" novalidate>
+      <div class="grid-2">
+        <div class="form-group mb-12">
+          <label for="newEmpId" class="form-label">Employee ID *</label>
+          <input id="newEmpId" type="text" class="input" placeholder="e.g., EMP-204" required />
+        </div>
+        <div class="form-group mb-12">
+          <label for="newRole" class="form-label">Assigned Role *</label>
+          <select id="newRole" class="select">
+            <option value="Government Employee">Government Employee</option>
+            <option value="Administrator">Administrator</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group mb-12">
+        <label for="newFullName" class="form-label">Full Name *</label>
+        <input id="newFullName" type="text" class="input" placeholder="Officer Full Name" required />
+      </div>
+
+      <div class="form-group mb-12">
+        <label for="newEmail" class="form-label">Official Email *</label>
+        <input id="newEmail" type="email" class="input" placeholder="officer@department.gov" required />
+      </div>
+
+      <div class="form-group mb-12">
+        <label for="newDepartment" class="form-label">Department / District *</label>
+        <input id="newDepartment" type="text" class="input" placeholder="e.g., State Disaster Management Authority" required />
+      </div>
+
+      <div class="form-group mb-24">
+        <label for="newPassword" class="form-label">Initial Password (min 10 chars) *</label>
+        <input id="newPassword" type="password" class="input" placeholder="Temporary strong password" required />
+      </div>
+
+      <button type="submit" class="btn btn--primary" style="width:100%;">Create Authorized Account</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

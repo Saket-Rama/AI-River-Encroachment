@@ -1,0 +1,108 @@
+/* Base Typography, Reset & Layout Grid */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-16);
+  font-weight: 400;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-secondary);
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+h1 { font-size: var(--text-40); }
+h2 { font-size: var(--text-32); font-weight: 600; }
+h3 { font-size: var(--text-24); font-weight: 600; }
+h4 { font-size: var(--text-20); font-weight: 600; }
+
+p {
+  margin: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-24);
+  padding-right: var(--space-24);
+}
+
+.page-shell {
+  min-height: calc(100vh - 72px);
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  padding-top: var(--space-32);
+  padding-bottom: var(--space-64);
+}
+
+.text-secondary {
+  color: var(--color-text-secondary);
+}
+
+.text-12 { font-size: var(--text-12); }
+.text-14 { font-size: var(--text-14); }
+.text-16 { font-size: var(--text-16); }
+.text-20 { font-size: var(--text-20); }
+.text-24 { font-size: var(--text-24); }
+.text-32 { font-size: var(--text-32); }
+.text-40 { font-size: var(--text-40); }
+.text-48 { font-size: var(--text-48); }
+
+.fw-500 { font-weight: 500; }
+.fw-600 { font-weight: 600; }
+.fw-700 { font-weight: 700; }
+
+.mt-8 { margin-top: var(--space-8); }
+.mt-12 { margin-top: var(--space-12); }
+.mt-16 { margin-top: var(--space-16); }
+.mt-24 { margin-top: var(--space-24); }
+.mt-32 { margin-top: var(--space-32); }
+.mb-8 { margin-bottom: var(--space-8); }
+.mb-16 { margin-bottom: var(--space-16); }
+.mb-24 { margin-bottom: var(--space-24); }
+.hidden { display: none !important; }
+
+@media (max-width: 768px) {
+  h1 { font-size: var(--text-32); }
+  h2 { font-size: var(--text-24); }
+  .container {
+    padding-left: var(--space-16);
+    padding-right: var(--space-16);
+  }
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="360" viewBox="0 0 560 360" fill="none">
+  <rect width="560" height="360" rx="10" fill="#F4F7FA"/>
+  <path d="M0 90H560M0 180H560M0 270H560M140 0V360M280 0V360M420 0V360" stroke="#DCE4EB" stroke-width="1"/>
+  <!-- Outer Low Risk Zone -->
+  <path d="M0 220 C120 185, 220 265, 340 215 C420 182, 490 198, 560 175 L560 310 L0 330 Z" fill="#16A36A" fill-opacity="0.16"/>
+  <!-- Moderate Buffer Zone -->
+  <path d="M0 205 C120 170, 220 250, 340 200 C420 167, 490 183, 560 160 L560 245 C490 268, 420 252, 340 285 C220 335, 120 255, 0 290 Z" fill="#E9A23B" fill-opacity="0.22"/>
+  <!-- High Risk Floodway -->
+  <path d="M0 195 C120 160, 220 240, 340 190 C420 157, 490 173, 560 150 L560 215 C490 238, 420 222, 340 255 C220 305, 120 225, 0 260 Z" fill="#DC4C4C" fill-opacity="0.22"/>
+  <!-- Segmented River Channel -->
+  <path d="M0 228 C120 193, 220 273, 340 223 C420 190, 490 206, 560 183" stroke="#123B5D" stroke-width="26" stroke-linecap="round"/>
+  <path d="M0 228 C120 193, 220 273, 340 223 C420 190, 490 206, 560 183" stroke="#168C8C" stroke-width="10" stroke-linecap="round"/>
+  <!-- Encroachment Markers -->
+  <rect x="232" y="196" width="26" height="18" rx="3" fill="#DC4C4C" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="330" y="166" width="30" height="18" rx="3" fill="#DC4C4C" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="445" y="148" width="22" height="16" rx="3" fill="#E9A23B" stroke="#FFFFFF" stroke-width="1.5"/>
+  <!-- Telemetry Callout -->
+  <rect x="20" y="20" width="220" height="58" rx="8" fill="#FFFFFF" stroke="#DCE4EB"/>
+  <text x="34" y="43" fill="#172B3A" font-family="Inter, sans-serif" font-size="12" font-weight="700">CORRIDOR GIS TELEMETRY</text>
+  <text x="34" y="63" fill="#64748B" font-family="Inter, sans-serif" font-size="11" font-weight="500">U-Net Mask • 30m Riparian Buffer</text>
+</svg>

@@ -1,0 +1,110 @@
+{% extends "_base.html" %}
+{% block title %}Platform Overview{% endblock %}
+{% block navbar_variant %}navbar--primary{% endblock %}
+
+{% block content %}
+<section class="hero" style="margin-top: calc(var(--space-32) * -1);">
+  <div class="container hero__grid">
+    <div>
+      <span class="badge badge--secondary" style="background-color: rgba(255,255,255,0.12); color: var(--color-surface);">
+        Geospatial Disaster-Management Intelligence
+      </span>
+      <h1 class="hero__title">RiverWatch AI — River Encroachment &amp; Flood Risk System</h1>
+      <p class="hero__lead">
+        An enterprise decision-support platform combining U-Net satellite segmentation, statutory
+        river protection boundary intersection, and multi-factor DEM/rainfall vulnerability modeling
+        for government monitoring authorities.
+      </p>
+      <div class="hero__actions">
+        {% if current_user %}
+          <a href="{{ url_for('pages.analysis_page') }}" class="btn btn--teal btn--lg">Launch Satellite Analysis</a>
+          <a href="{{ url_for('pages.results_page') }}" class="btn btn--secondary btn--lg">View Assessment History</a>
+        {% else %}
+          <a href="{{ url_for('pages.login_page') }}" class="btn btn--teal btn--lg">Authorized Employee Sign In</a>
+          <a href="{{ url_for('pages.contact_page') }}" class="btn btn--secondary btn--lg">Emergency Authority Directory</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="hero__visual-card">
+      <img src="{{ url_for('static', filename='images/hero-basin-preview.svg') }}" alt="Geospatial River Corridor Overlay Preview" />
+      <div class="legend-list" style="padding: var(--space-8) var(--space-4) 0;">
+        <span class="legend-item"><span class="legend-swatch" style="background:#123B5D;"></span>River Channel</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#DC4C4C;"></span>High Risk / Encroached</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#E9A23B;"></span>Moderate Risk</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#16A36A;"></span>Low Risk</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="mb-24">
+      <h2>Core Analytical Capabilities</h2>
+      <p class="text-secondary mt-8">Built for transparent, auditable geospatial monitoring and emergency planning.</p>
+    </div>
+
+    <div class="grid-3">
+      <article class="card">
+        <span class="badge badge--primary">AI Segmentation</span>
+        <h3 class="mt-12 text-20">U-Net Land-Cover Classification</h3>
+        <p class="text-14 text-secondary mt-8">
+          TensorFlow/Keras U-Net model classifies satellite imagery into River channels, Built-up
+          areas, Vegetation, and Barren land with pixel-level masks and confidence telemetry.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="badge badge--error">Encroachment Screening</span>
+        <h3 class="mt-12 text-20">Protection Boundary Intersection</h3>
+        <p class="text-14 text-secondary mt-8">
+          GeoPandas &amp; Rasterio intersect detected built-up footprints with official river
+          protection boundaries to quantify potential riparian encroachments.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="badge badge--warning">Vulnerability Modeling</span>
+        <h3 class="mt-12 text-20">Multi-Factor Flood Risk Maps</h3>
+        <p class="text-14 text-secondary mt-8">
+          Combines river proximity, DEM elevation, built-up imperviousness, rainfall scenarios, and
+          historical flood records into High, Moderate, and Low vulnerability maps.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container">
+    <div class="mb-24">
+      <h2>How RiverWatch AI Works</h2>
+      <p class="text-secondary mt-8">End-to-end decision-support workflow from imagery upload to field-verified reporting.</p>
+    </div>
+
+    <div class="grid-4">
+      <div class="card">
+        <div class="badge badge--primary">Step 01</div>
+        <h4 class="mt-12">Secure Ingestion</h4>
+        <p class="text-14 text-secondary mt-8">Authorized staff upload GeoTIFF or optical satellite images with locality and rainfall scenario inputs.</p>
+      </div>
+      <div class="card">
+        <div class="badge badge--secondary">Step 02</div>
+        <h4 class="mt-12">U-Net Segmentation</h4>
+        <p class="text-14 text-secondary mt-8">Preprocessing and tiled Keras U-Net inference segment river channels and built-up structures.</p>
+      </div>
+      <div class="card">
+        <div class="badge badge--warning">Step 03</div>
+        <h4 class="mt-12">GIS Risk Engine</h4>
+        <p class="text-14 text-secondary mt-8">GeoPandas intersects protection zones and scores High, Moderate, and Low preliminary flood vulnerability.</p>
+      </div>
+      <div class="card">
+        <div class="badge badge--success">Step 04</div>
+        <h4 class="mt-12">Verification &amp; PDF</h4>
+        <p class="text-14 text-secondary mt-8">Interactive Leaflet inspection, explicit field-verification sign-off, and official PDF report export.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

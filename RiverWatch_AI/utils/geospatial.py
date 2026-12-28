@@ -6,13 +6,25 @@ import json
 from pathlib import Path
 from typing import Any
 
+import cv2
 import geopandas as gpd
 import numpy as np
-import rasterio
 from pyproj import CRS
-from rasterio.features import shapes
-from rasterio.transform import Affine, from_bounds
-from shapely.geometry import box, shape
+from shapely.geometry import Polygon, box, shape
+
+try:
+    import rasterio
+    from rasterio.features import shapes as rasterio_shapes
+    from rasterio.transform import Affine, from_bounds
+    RASTERIO_AVAILABLE = True
+    RASTERIO_IMPORT_ERROR: str | None = None
+except Exception as exc:  # pragma: no cover - OS policy / missing native DLL
+    rasterio = None  # type: ignore[assignment]
+    rasterio_shapes = None  # type: ignore[assignment]
+    Affine = Any  # type: ignore[assignment]
+    from_bounds = None  # type: ignore[assignment]
+    RASTERIO_AVAILABLE = False
+    RASTERIO_IMPORT_ERROR = str(exc)
 
 
 def estimate_metric_crs(crs_str: str | None, bounds_wgs84: list[float] | None) -> str:
@@ -38,7 +50,7 @@ def estimate_metric_crs(crs_str: str | None, bounds_wgs84: list[float] | None) -
 
 def mask_to_geodataframe(
     binary_mask: np.ndarray,
-    transform: Affine | None,
+    transform: Any | None,
     crs_str: str | None,
     min_area_px: int = 16,
     label: str = "feature",
@@ -46,29 +58,46 @@ def mask_to_geodataframe(
     """Vectorize a binary raster mask (uint8 0/1) into a GeoDataFrame."""
     mask_u8 = (binary_mask > 0).astype(np.uint8)
     h, w = mask_u8.shape
-    if transform is None:
-        # Pixel-space fallback affine transform when imagery is not georeferenced
-        transform = from_bounds(0.0, 0.0, float(w), float(h), w, h)
-        crs_val = None
-    else:
-        crs_val = crs_str
-
     geoms = []
-    for geom_dict, val in shapes(mask_u8, mask=(mask_u8 == 1), transform=transform):
-        if val != 1:
-            continue
-        geom = shape(geom_dict)
-        if not geom.is_valid:
-            geom = geom.buffer(0)
-        if not geom.is_empty:
-            geoms.append(geom)
+
+    if RASTERIO_AVAILABLE and rasterio_shapes is not None:
+        if transform is None:
+            transform = from_bounds(0.0, 0.0, float(w), float(h), w, h)
+            crs_val = None
+        else:
+            crs_val = crs_str
+
+        for geom_dict, val in rasterio_shapes(mask_u8, mask=(mask_u8 == 1), transform=transform):
+            if val != 1:
+                continue
+            geom = shape(geom_dict)
+            if not geom.is_valid:
+                geom = geom.buffer(0)
+            if not geom.is_empty:
+                geoms.append(geom)
+    else:
+        # OpenCV contour vectorization fallback when rasterio DLL is unavailable
+        crs_val = crs_str if transform is not None else None
+        contours, _ = cv2.findContours(mask_u8, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        for cnt in contours:
+            if len(cnt) < 3:
+                continue
+            pts = cnt.squeeze(axis=1)
+            if transform is not None:
+                mapped = [transform * (float(px), float(py)) for px, py in pts]
+            else:
+                mapped = [(float(px), float(h - py)) for px, py in pts]
+            poly = Polygon(mapped)
+            if not poly.is_valid:
+                poly = poly.buffer(0)
+            if not poly.is_empty:
+                geoms.append(poly)
 
     if not geoms:
         return gpd.GeoDataFrame({"label": [], "geometry": []}, crs=crs_val)
 
     gdf = gpd.GeoDataFrame({"label": [label] * len(geoms), "geometry": geoms}, crs=crs_val)
 
-    # Filter tiny pixel artifacts
     if crs_val is None:
         gdf = gdf[gdf.geometry.area >= float(min_area_px)].copy()
     return gdf.reset_index(drop=True)
@@ -131,6 +160,12 @@ def sample_dem_for_image(
         return None, {
             "available": False,
             "reason": "Uploaded image is not georeferenced; DEM elevation lookup requires CRS/bounds.",
+        }
+
+    if not RASTERIO_AVAILABLE or rasterio is None:
+        return None, {
+            "available": False,
+            "reason": f"Rasterio runtime unavailable for DEM GeoTIFF sampling ({RASTERIO_IMPORT_ERROR}).",
         }
 
     dem_files = find_matching_geo_files(dem_dir, (".tif", ".tiff"))

@@ -8,10 +8,9 @@ from typing import Any
 
 import cv2
 import numpy as np
-import rasterio
 from PIL import Image
 
-from utils.geospatial import compute_wgs84_bounds
+from utils.geospatial import RASTERIO_AVAILABLE, RASTERIO_IMPORT_ERROR, compute_wgs84_bounds, rasterio
 
 
 MAGIC_SIGNATURES: dict[str, tuple[bytes, ...]] = {
@@ -105,17 +104,27 @@ def preprocess_satellite_image(
     is_georef = False
 
     if ext in {"tif", "tiff"}:
-        with rasterio.open(image_path) as src:
-            if src.count == 0 or src.width < 32 or src.height < 32:
-                raise ValueError("Satellite image dimensions are too small (minimum 32x32 pixels).")
-            band_indices = [1, 2, 3] if src.count >= 3 else [1, 1, 1]
-            data = src.read(band_indices)  # (3, H, W)
-            raw_hwc = np.transpose(data, (1, 2, 0))
-            rgb_uint8 = _to_uint8_rgb(raw_hwc)
-            if src.crs is not None:
-                crs_str = src.crs.to_string()
-                transform = src.transform
-                is_georef = True
+        if not RASTERIO_AVAILABLE or rasterio is None:
+            # Fallback to Pillow RGB decoding for non-CRS TIFF inspection when Rasterio DLL is blocked
+            try:
+                with Image.open(image_path) as pil_img:
+                    rgb_uint8 = np.asarray(pil_img.convert("RGB"), dtype=np.uint8)
+            except Exception as exc:
+                raise RuntimeError(
+                    f"GeoTIFF decoding requires Rasterio ({RASTERIO_IMPORT_ERROR}): {exc}"
+                ) from exc
+        else:
+            with rasterio.open(image_path) as src:
+                if src.count == 0 or src.width < 32 or src.height < 32:
+                    raise ValueError("Satellite image dimensions are too small (minimum 32x32 pixels).")
+                band_indices = [1, 2, 3] if src.count >= 3 else [1, 1, 1]
+                data = src.read(band_indices)  # (3, H, W)
+                raw_hwc = np.transpose(data, (1, 2, 0))
+                rgb_uint8 = _to_uint8_rgb(raw_hwc)
+                if src.crs is not None:
+                    crs_str = src.crs.to_string()
+                    transform = src.transform
+                    is_georef = True
     else:
         with Image.open(image_path) as pil_img:
             pil_rgb = pil_img.convert("RGB")

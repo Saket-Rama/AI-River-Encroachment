@@ -15,7 +15,6 @@ from typing import Any
 
 import cv2
 import numpy as np
-import tensorflow as tf
 
 from utils.preprocessing import PreprocessedImage
 
@@ -44,11 +43,20 @@ PALETTE_RGB = {
     "error": (220, 76, 76),        # #DC4C4C
 }
 
-_MODEL_CACHE: dict[str, tuple[float, tf.keras.Model]] = {}
+_MODEL_CACHE: dict[str, tuple[float, Any]] = {}
 
 
 class ModelUnavailableError(RuntimeError):
     """Raised when the trained TensorFlow/Keras U-Net model is missing or invalid."""
+
+
+def check_tensorflow_runtime() -> tuple[bool, str | None]:
+    """Check whether TensorFlow/Keras native runtime can be imported in this environment."""
+    try:
+        import tensorflow as _tf  # noqa: F401
+        return True, None
+    except Exception as exc:
+        return False, str(exc)
 
 
 @dataclass
@@ -65,7 +73,7 @@ class SegmentationResult:
     model_path: str
 
 
-def load_unet_model(model_path: Path) -> tf.keras.Model:
+def load_unet_model(model_path: Path) -> Any:
     """Load and cache the Keras U-Net model, or raise ModelUnavailableError."""
     resolved = model_path.resolve()
     if not resolved.exists() or not resolved.is_file():
@@ -74,6 +82,14 @@ def load_unet_model(model_path: Path) -> tf.keras.Model:
             "Place a trained Keras model at models/unet_model.keras (or run models/train_unet.py) "
             "before executing segmentation."
         )
+
+    tf_ok, tf_err = check_tensorflow_runtime()
+    if not tf_ok:
+        raise ModelUnavailableError(
+            f"TensorFlow/Keras runtime unavailable in this environment: {tf_err}"
+        )
+
+    import tensorflow as tf
 
     mtime = resolved.stat().st_mtime
     cache_key = str(resolved)
@@ -92,7 +108,7 @@ def load_unet_model(model_path: Path) -> tf.keras.Model:
     return model
 
 
-def _infer_tile_size(model: tf.keras.Model, fallback: int = 256) -> int:
+def _infer_tile_size(model: Any, fallback: int = 256) -> int:
     input_shape = getattr(model, "input_shape", None)
     if isinstance(input_shape, list):
         input_shape = input_shape[0]

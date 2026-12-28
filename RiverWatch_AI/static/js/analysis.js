@@ -169,9 +169,11 @@ document.addEventListener('DOMContentLoaded', () => {
           `Reference GIS layers detected — DEM: ${status.dem_files_count}, Protection Boundaries: ${status.boundary_files_count}, Rainfall/Flood Records: ${status.rainfall_files_count}.`;
       } else {
         readinessBanner.className = 'alert alert--warning mb-24';
+        const tfNote = status.tensorflow_available ? '' : ' TensorFlow native runtime is currently unavailable/blocked on this host.';
+        const rioNote = status.rasterio_available ? '' : ' Rasterio GeoTIFF driver is unavailable on this host.';
         readinessBanner.innerHTML =
-          `<strong>Trained U-Net Model Unavailable:</strong> Expected weights at <code>${RiverWatchAPI.escapeHtml(status.unet_model_path)}</code>. ` +
-          `Uploads will be validated and archived honestly as <em>Model Unavailable</em> without fabricating predictions until trained weights are added.`;
+          `<strong>Trained U-Net Model Unavailable:</strong> Expected weights at <code>${RiverWatchAPI.escapeHtml(status.unet_model_path)}</code>.${RiverWatchAPI.escapeHtml(tfNote + rioNote)} ` +
+          `Uploads will be validated and archived honestly as <em>Model Unavailable</em> without fabricating predictions until trained weights and runtime are available.`;
       }
     } catch (err) {
       readinessBanner.className = 'alert alert--error mb-24';

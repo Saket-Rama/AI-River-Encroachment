@@ -16,6 +16,8 @@ from routes.contact_api import contact_api_bp
 from routes.pages import pages_bp
 from services.auth_service import load_logged_in_user
 from services.db import check_database_health
+from utils.geospatial import RASTERIO_AVAILABLE
+from utils.segmentation import check_tensorflow_runtime
 
 
 def create_app(config_object: type[Config] = Config) -> Flask:
@@ -47,13 +49,22 @@ def create_app(config_object: type[Config] = Config) -> Flask:
     def health():
         db_ok, db_msg = check_database_health(app.config)
         model_exists = Path(app.config["MODEL_PATH"]).exists()
+        tf_ok, _ = check_tensorflow_runtime()
         status_code = 200 if db_ok else 503
         return (
             jsonify(
                 {
                     "status": "ok" if db_ok else "degraded",
                     "database": {"connected": db_ok, "detail": db_msg},
-                    "unet_model": {"available": model_exists, "path": app.config["MODEL_PATH"]},
+                    "unet_model": {
+                        "available": model_exists and tf_ok,
+                        "file_present": model_exists,
+                        "path": app.config["MODEL_PATH"],
+                    },
+                    "runtimes": {
+                        "tensorflow_available": tf_ok,
+                        "rasterio_available": RASTERIO_AVAILABLE,
+                    },
                 }
             ),
             status_code,

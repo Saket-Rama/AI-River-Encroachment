@@ -11,7 +11,8 @@ from services.auth_service import log_activity, login_required
 from services.db import db_cursor
 from services.report_service import generate_pdf_report
 from services.upload_service import save_validated_upload
-from utils.geospatial import find_matching_geo_files
+from utils.geospatial import RASTERIO_AVAILABLE, RASTERIO_IMPORT_ERROR, find_matching_geo_files
+from utils.segmentation import check_tensorflow_runtime
 
 analysis_api_bp = Blueprint("analysis_api", __name__, url_prefix="/api/analysis")
 
@@ -27,11 +28,17 @@ def system_status():
         data_dir / "boundaries", (".geojson", ".json", ".shp", ".gpkg")
     )
     rainfall_files = find_matching_geo_files(data_dir / "rainfall", (".json", ".csv"))
+    tf_ok, tf_err = check_tensorflow_runtime()
 
     return jsonify(
         {
-            "unet_model_available": model_path.exists() and model_path.is_file(),
+            "unet_model_available": model_path.exists() and model_path.is_file() and tf_ok,
+            "unet_model_file_present": model_path.exists() and model_path.is_file(),
             "unet_model_path": str(model_path),
+            "tensorflow_available": tf_ok,
+            "tensorflow_error": tf_err,
+            "rasterio_available": RASTERIO_AVAILABLE,
+            "rasterio_error": RASTERIO_IMPORT_ERROR,
             "dem_files_count": len(dem_files),
             "boundary_files_count": len(boundary_files),
             "rainfall_files_count": len(rainfall_files),

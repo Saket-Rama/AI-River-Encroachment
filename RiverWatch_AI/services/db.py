@@ -49,8 +49,8 @@ def check_database_health(config: dict[str, Any] | None = None) -> tuple[bool, s
         with db_cursor(commit=False, config=config) as cursor:
             cursor.execute("SELECT 1 AS ok")
             cursor.execute("SHOW TABLES")
-            tables = {next(iter(row.values())) for row in cursor.fetchall()}
-        required = {"Users", "Analysis_Records", "Activity_Logs"}
+            tables = {str(next(iter(row.values()))).lower() for row in cursor.fetchall()}
+        required = {"users", "analysis_records", "activity_logs"}
         missing = sorted(required - tables)
         if missing:
             return False, f"Missing required MySQL tables: {', '.join(missing)}"

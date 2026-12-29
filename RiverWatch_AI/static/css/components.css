@@ -2,7 +2,7 @@
 
 /* Navigation Bar */
 .navbar {
-  height: 72px;
+  height: var(--space-64);
   background-color: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
   box-shadow: var(--shadow-subtle);
@@ -109,9 +109,17 @@
   background: transparent;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
-  padding: var(--space-8);
+  padding: var(--space-8) var(--space-12);
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  font-weight: 500;
   color: var(--color-text-primary);
   cursor: pointer;
+}
+
+.navbar--primary .nav-toggle {
+  color: var(--color-surface);
+  border-color: rgba(220, 228, 235, 0.45);
 }
 
 /* Buttons */
@@ -138,9 +146,13 @@
 }
 
 .btn--sm {
-  height: 36px;
+  height: var(--space-32);
   padding: 0 var(--space-16);
   font-size: var(--text-12);
+}
+
+.btn--full {
+  width: 100%;
 }
 
 .btn--primary {
@@ -230,7 +242,7 @@
 
 .textarea {
   height: auto;
-  min-height: 112px;
+  min-height: calc(var(--space-48) * 2);
   padding: var(--space-12) var(--space-16);
   resize: vertical;
 }
@@ -255,12 +267,12 @@
 }
 
 .input-wrap .input {
-  padding-right: var(--space-48);
+  padding-right: var(--space-64);
 }
 
 .input-action {
   position: absolute;
-  right: var(--space-12);
+  right: var(--space-8);
   background: transparent;
   border: none;
   color: var(--color-text-secondary);
@@ -291,7 +303,7 @@
   justify-content: space-between;
   gap: var(--space-16);
   padding-bottom: var(--space-16);
-  margin-bottom: var(--space-16);
+  margin-bottom: var(--space-24);
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -327,10 +339,10 @@
 
 /* Alert Banners */
 .alert {
-  padding: var(--space-12) var(--space-16);
+  padding: var(--space-16);
   border-radius: var(--radius-sm);
   border: 1px solid var(--color-border);
-  border-left-width: 4px;
+  border-left-width: var(--space-4);
   font-size: var(--text-14);
   background-color: var(--color-surface);
 }
@@ -368,7 +380,7 @@
 }
 
 .table td {
-  padding: var(--space-12) var(--space-16);
+  padding: var(--space-16);
   border-bottom: 1px solid var(--color-border);
   color: var(--color-text-primary);
   vertical-align: middle;
@@ -446,7 +458,7 @@
   .nav-links {
     display: none;
     position: absolute;
-    top: 72px;
+    top: var(--space-64);
     left: 0;
     right: 0;
     background-color: var(--color-surface);
@@ -454,6 +466,12 @@
     padding: var(--space-16) var(--space-24);
     flex-direction: column;
     align-items: flex-start;
+    box-shadow: var(--shadow-medium);
+  }
+
+  .navbar--primary .nav-links.is-open {
+    background-color: var(--color-primary);
+    border-bottom-color: var(--color-primary-hover);
   }
 
   .nav-links.is-open {

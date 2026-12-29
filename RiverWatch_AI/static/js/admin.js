@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <td>${RiverWatchAPI.escapeHtml(u.department)}</td>
           <td><span class="badge ${u.role === 'Administrator' ? 'badge--primary' : 'badge--secondary'}">${RiverWatchAPI.escapeHtml(u.role)}</span></td>
           <td><span class="badge ${isActive ? 'badge--success' : 'badge--error'}">${RiverWatchAPI.escapeHtml(u.account_status)}</span></td>
-          <td style="display:flex; gap:8px; flex-wrap:wrap;">
+          <td class="row-actions">
             <button type="button" class="btn btn--secondary btn--sm js-toggle-role" data-id="${u.user_id}" data-role="${nextRole}">
               Make ${nextRole === 'Administrator' ? 'Admin' : 'Employee'}
             </button>

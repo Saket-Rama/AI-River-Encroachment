@@ -116,7 +116,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       { label: 'Historical Flood Data', ok: Boolean(avail.historical_flood && avail.historical_flood.historical_flood_available), note: (avail.historical_flood && avail.historical_flood.note) || 'Unavailable' },
     ];
     document.getElementById('dataAuditList').innerHTML = auditItems.map((item) => `
-      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; padding-bottom:8px; border-bottom:1px solid var(--color-border);">
+      <div class="audit-row">
         <div>
           <div class="text-14 fw-600">${RiverWatchAPI.escapeHtml(item.label)}</div>
           <div class="text-12 text-secondary">${RiverWatchAPI.escapeHtml(item.note)}</div>
@@ -159,7 +159,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       .map((p) => `
         <article class="plate-card">
           <img src="${artifacts[p.key]}" alt="${RiverWatchAPI.escapeHtml(p.title)}" />
-          <div class="plate-card__caption" style="display:flex; justify-content:space-between; align-items:center;">
+          <div class="plate-card__caption">
             <span>${RiverWatchAPI.escapeHtml(p.title)}</span>
             <span class="badge badge--primary">${RiverWatchAPI.escapeHtml(p.tag)}</span>
           </div>

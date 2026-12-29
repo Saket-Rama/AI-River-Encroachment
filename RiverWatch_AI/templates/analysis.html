@@ -3,7 +3,7 @@
 
 {% block content %}
 <div class="container">
-  <div class="mb-24">
+  <div class="page-header">
     <span class="badge badge--primary">GIS Analysis Console</span>
     <h1 class="mt-8 text-32">Satellite Imagery Upload &amp; Risk Analysis</h1>
     <p class="text-secondary mt-8">
@@ -38,7 +38,7 @@
       <div id="fileMetaBar" class="mt-16 hidden">
         <div class="alert alert--info">
           <strong id="fileNameText"></strong>
-          <span id="fileDetailsText" class="text-12 text-secondary" style="display:block; margin-top:4px;"></span>
+          <span id="fileDetailsText" class="text-12 text-secondary file-details-line"></span>
         </div>
       </div>
 
@@ -80,7 +80,7 @@
           </select>
         </div>
 
-        <button id="analyzeBtn" type="submit" class="btn btn--primary btn--lg" style="width: 100%;" disabled>
+        <button id="analyzeBtn" type="submit" class="btn btn--primary btn--lg btn--full" disabled>
           Analyze Image
         </button>
       </form>

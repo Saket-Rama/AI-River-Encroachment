@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
     authoritiesList.innerHTML = items.map((a) => `
-      <div class="card" style="padding:16px;">
+      <div class="authority-card">
         <div class="fw-600 text-16">${RiverWatchAPI.escapeHtml(a.division)}</div>
         <div class="text-12 text-secondary mt-4">${RiverWatchAPI.escapeHtml(a.jurisdiction)} • ${RiverWatchAPI.escapeHtml(a.officer)}</div>
         <div class="mt-8 text-14">

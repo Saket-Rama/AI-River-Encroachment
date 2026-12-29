@@ -10,7 +10,7 @@
   <div id="resultsEmptyState" class="card hidden">
     <h2 class="text-24">Select an Analysis Record</h2>
     <p class="text-secondary mt-8">Choose a recent assessment below or run a new satellite analysis.</p>
-    <div class="table-wrap mt-16">
+    <div class="table-wrap mt-24">
       <table class="table">
         <thead>
           <tr>
@@ -29,9 +29,9 @@
 
   <div id="resultsMainView" class="hidden">
     <div class="card mb-24">
-      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px;">
+      <div class="row-between">
         <div>
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div class="row-center">
             <span id="resIdBadge" class="badge badge--primary">RW-#</span>
             <span id="resPipelineBadge" class="badge badge--secondary">Status</span>
             <span id="resVerifyBadge" class="badge badge--warning">Pending Verification</span>
@@ -39,7 +39,7 @@
           <h1 id="resLocalityTitle" class="text-32 mt-12">Locality Assessment</h1>
           <p id="resTimestampMeta" class="text-14 text-secondary mt-4"></p>
         </div>
-        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <div class="row-actions">
           <a href="{{ url_for('pages.analysis_page') }}" class="btn btn--secondary">New Analysis</a>
           <a id="downloadReportBtn" href="#" class="btn btn--primary">Download PDF Report</a>
         </div>
@@ -53,22 +53,22 @@
     <div id="kpiStatsGrid" class="stats-grid mb-24">
       <div class="stat-card">
         <div class="stat-card__label">High Flood Risk Zone</div>
-        <div id="statHighRisk" class="stat-card__value" style="color: var(--color-error);">--%</div>
+        <div id="statHighRisk" class="stat-card__value stat-card__value--error">--%</div>
         <div class="text-12 text-secondary mt-4">Model Prediction • Priority Survey</div>
       </div>
       <div class="stat-card">
         <div class="stat-card__label">Moderate Flood Risk Zone</div>
-        <div id="statModRisk" class="stat-card__value" style="color: var(--color-warning);">--%</div>
+        <div id="statModRisk" class="stat-card__value stat-card__value--warning">--%</div>
         <div class="text-12 text-secondary mt-4">Model Prediction • Buffer Monitoring</div>
       </div>
       <div class="stat-card">
         <div class="stat-card__label">Low Flood Risk Zone</div>
-        <div id="statLowRisk" class="stat-card__value" style="color: var(--color-success);">--%</div>
+        <div id="statLowRisk" class="stat-card__value stat-card__value--success">--%</div>
         <div class="text-12 text-secondary mt-4">Model Prediction • Baseline Zone</div>
       </div>
       <div class="stat-card">
         <div class="stat-card__label">Potential Encroachment</div>
-        <div id="statEncroach" class="stat-card__value" style="color: var(--color-primary);">--</div>
+        <div id="statEncroach" class="stat-card__value stat-card__value--primary">--</div>
         <div id="statEncroachSub" class="text-12 text-secondary mt-4">Built-up buffer overlap</div>
       </div>
     </div>
@@ -81,7 +81,7 @@
             <h2 class="card__title">Interactive Geospatial &amp; Overlay Viewer</h2>
             <p id="mapModeDesc" class="card__desc">Leaflet.js GIS canvas with switchable segmentation, encroachment, and flood-risk layers.</p>
           </div>
-          <select id="overlayLayerSelect" class="select" style="width: 240px;">
+          <select id="overlayLayerSelect" class="select layer-select">
             <option value="flood_risk">Flood-Risk Overlay</option>
             <option value="encroachment">Potential Encroachment Overlay</option>
             <option value="river">River Segmentation Mask</option>
@@ -93,15 +93,15 @@
         <div id="leafletMap" class="map-frame"></div>
 
         <div class="legend-list">
-          <span class="legend-item"><span class="legend-swatch" style="background:#123B5D;"></span>River Channel</span>
-          <span class="legend-item"><span class="legend-swatch" style="background:#168C8C;"></span>Waterbody Accent</span>
-          <span class="legend-item"><span class="legend-swatch" style="background:#DC4C4C;"></span>High Risk / Encroachment</span>
-          <span class="legend-item"><span class="legend-swatch" style="background:#E9A23B;"></span>Moderate Risk / Built-Up</span>
-          <span class="legend-item"><span class="legend-swatch" style="background:#16A36A;"></span>Low Risk</span>
+          <span class="legend-item"><span class="legend-swatch swatch--primary"></span>River Channel</span>
+          <span class="legend-item"><span class="legend-swatch swatch--secondary"></span>Waterbody Accent</span>
+          <span class="legend-item"><span class="legend-swatch swatch--error"></span>High Risk / Encroachment</span>
+          <span class="legend-item"><span class="legend-swatch swatch--warning"></span>Moderate Risk / Built-Up</span>
+          <span class="legend-item"><span class="legend-swatch swatch--success"></span>Low Risk</span>
         </div>
       </section>
 
-      <aside style="display:flex; flex-direction:column; gap:24px;">
+      <aside class="stack-24">
         <!-- Distinction: Model Prediction vs Verified Finding -->
         <section class="card">
           <div class="card__header">
@@ -126,7 +126,7 @@
               <label for="verifyNotesInput" class="form-label">Inspector Notes</label>
               <textarea id="verifyNotesInput" class="textarea" placeholder="Record field survey observations or reference boundary remarks..."></textarea>
             </div>
-            <button type="submit" class="btn btn--teal" style="width: 100%;">Save Verification Status</button>
+            <button type="submit" class="btn btn--teal btn--full">Save Verification Status</button>
           </form>
         </section>
 
@@ -138,7 +138,7 @@
               <p class="card__desc">Real-time check of reference GIS inputs used for this run.</p>
             </div>
           </div>
-          <div id="dataAuditList" style="display:flex; flex-direction:column; gap:12px;"></div>
+          <div id="dataAuditList" class="stack-12"></div>
         </section>
       </aside>
     </div>

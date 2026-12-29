@@ -3,7 +3,7 @@
 
 {% block content %}
 <div class="container">
-  <div class="mb-24">
+  <div class="page-header">
     <span class="badge badge--primary">Disaster Management Coordination</span>
     <h1 class="mt-8 text-32">Government Authorities &amp; Emergency Contacts</h1>
     <p class="text-secondary mt-8">
@@ -29,7 +29,7 @@
         <input id="authoritySearch" type="search" class="input" placeholder="Search basin, district, or unit..." />
       </div>
 
-      <div id="authoritiesList" style="display:flex; flex-direction:column; gap:12px;">
+      <div id="authoritiesList" class="stack-16">
         <div class="text-secondary text-14">Loading authority directory...</div>
       </div>
     </section>
@@ -69,11 +69,11 @@
           <label for="subjectInput" class="form-label">Subject *</label>
           <input id="subjectInput" type="text" class="input" placeholder="Concise summary of inquiry" required />
         </div>
-        <div class="form-group mb-16">
+        <div class="form-group mb-24">
           <label for="messageInput" class="form-label">Details *</label>
           <textarea id="messageInput" class="textarea" placeholder="Include locality, coordinates, or analysis ID if applicable..." required></textarea>
         </div>
-        <button id="contactSubmitBtn" type="submit" class="btn btn--primary" style="width:100%;">Submit Official Inquiry</button>
+        <button id="contactSubmitBtn" type="submit" class="btn btn--primary btn--full">Submit Official Inquiry</button>
       </form>
     </section>
   </div>

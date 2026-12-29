@@ -44,6 +44,7 @@ PALETTE_RGB = {
 }
 
 _MODEL_CACHE: dict[str, tuple[float, Any]] = {}
+_TF_RUNTIME_CHECK: tuple[bool, str | None] | None = None
 
 
 class ModelUnavailableError(RuntimeError):
@@ -52,11 +53,15 @@ class ModelUnavailableError(RuntimeError):
 
 def check_tensorflow_runtime() -> tuple[bool, str | None]:
     """Check whether TensorFlow/Keras native runtime can be imported in this environment."""
+    global _TF_RUNTIME_CHECK
+    if _TF_RUNTIME_CHECK is not None:
+        return _TF_RUNTIME_CHECK
     try:
         import tensorflow as _tf  # noqa: F401
-        return True, None
+        _TF_RUNTIME_CHECK = (True, None)
     except Exception as exc:
-        return False, str(exc)
+        _TF_RUNTIME_CHECK = (False, str(exc))
+    return _TF_RUNTIME_CHECK
 
 
 @dataclass

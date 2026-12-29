@@ -1,0 +1,33 @@
+{
+  "job_key": "1065251e2a73",
+  "locality": "yamuna flood divison",
+  "rainfall_scenario": "Moderate",
+  "image_dimensions": {
+    "width": 343,
+    "height": 343
+  },
+  "is_georeferenced": false,
+  "crs": null,
+  "bounds_wgs84": null,
+  "pixel_size_meters": null,
+  "model_path": "models\\unet_model.keras",
+  "visual_files": {
+    "preview_png": "C:\\Users\\MV\\OneDrive\\Attachments\\Desktop\\AI River Encroachment\\RiverWatch_AI\\outputs\\1065251e2a73\\original_preview.png"
+  },
+  "geojson_files": {},
+  "disclaimer": "PRELIMINARY RISK ASSESSMENT ONLY: A single satellite image cannot independently predict future flooding. Outputs distinguish probabilistic AI model detections from field-verified findings.",
+  "model_available": false,
+  "model_unavailable_reason": "Trained U-Net model file not found at 'models\\unet_model.keras'. Place a trained Keras model at models/unet_model.keras (or run models/train_unet.py) before executing segmentation.",
+  "data_availability": {
+    "dem": {
+      "available": false,
+      "reason": "Skipped because U-Net model is unavailable."
+    },
+    "official_protection_boundary": {
+      "available": false
+    },
+    "historical_flood": {
+      "historical_flood_available": false
+    }
+  }
+}

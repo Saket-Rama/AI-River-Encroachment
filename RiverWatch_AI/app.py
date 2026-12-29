@@ -73,7 +73,7 @@ def create_app(config_object: type[Config] = Config) -> Flask:
     def health():
         db_ok, db_msg = check_database_health(app.config)
         model_exists = Path(app.config["MODEL_PATH"]).exists()
-        tf_ok, _ = check_tensorflow_runtime()
+        tf_ok, _ = check_tensorflow_runtime() if model_exists else (False, None)
         status_code = 200 if db_ok else 503
         return (
             jsonify(

@@ -19,8 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="fw-600 text-16">${RiverWatchAPI.escapeHtml(a.division)}</div>
         <div class="text-12 text-secondary mt-4">${RiverWatchAPI.escapeHtml(a.jurisdiction)} • ${RiverWatchAPI.escapeHtml(a.officer)}</div>
         <div class="mt-8 text-14">
-          <span><strong>Phone:</strong> ${RiverWatchAPI.escapeHtml(a.phone)}</span> &nbsp;|&nbsp;
-          <span><strong>Email:</strong> ${RiverWatchAPI.escapeHtml(a.email)}</span>
+          <span><strong>Helpline / Contact:</strong> ${RiverWatchAPI.escapeHtml(a.phone)}</span>
         </div>
       </div>
     `).join('');

@@ -41,7 +41,7 @@ def create_user():
     if not all([employee_id, full_name, email, department, password]):
         return jsonify({"error": "All employee fields and an initial password are required."}), 400
     if "@" not in email:
-        return jsonify({"error": "Please enter a valid official email address."}), 400
+        return jsonify({"error": "Please enter a valid email address."}), 400
     if len(password) < 10:
         return jsonify({"error": "Initial password must be at least 10 characters long."}), 400
     if role not in {"Administrator", "Government Employee"}:

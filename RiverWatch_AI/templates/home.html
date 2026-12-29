@@ -20,8 +20,8 @@
           <a href="{{ url_for('pages.analysis_page') }}" class="btn btn--teal btn--lg">Launch Satellite Analysis</a>
           <a href="{{ url_for('pages.results_page') }}" class="btn btn--secondary btn--lg">View Assessment History</a>
         {% else %}
-          <a href="{{ url_for('pages.login_page') }}" class="btn btn--teal btn--lg">Authorized Employee Sign In</a>
-          <a href="{{ url_for('pages.contact_page') }}" class="btn btn--secondary btn--lg">Emergency Authority Directory</a>
+          <a href="{{ url_for('pages.login_page') }}" class="btn btn--teal btn--lg">Sign In</a>
+          <a href="{{ url_for('pages.register_page') }}" class="btn btn--secondary btn--lg">Create Account</a>
         {% endif %}
       </div>
     </div>

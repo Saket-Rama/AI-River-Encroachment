@@ -76,18 +76,77 @@ def authenticate_user(identifier: str, password: str) -> tuple[dict[str, Any] | 
         user = cursor.fetchone()
 
     if not user:
-        return None, "Invalid credentials. Access is restricted to administrator-provisioned accounts."
+        return None, "Invalid email/ID or password. Please check your credentials or create an account."
 
     if user["account_status"] != "Active":
         log_activity(user["user_id"], "Blocked login attempt on deactivated account")
-        return None, "This employee account has been deactivated. Contact your system administrator."
+        return None, "This account has been deactivated. Contact your system administrator."
 
     if not verify_password(password, user["password_hash"]):
         log_activity(user["user_id"], "Failed login attempt (invalid password)")
-        return None, "Invalid credentials. Access is restricted to administrator-provisioned accounts."
+        return None, "Invalid email/ID or password. Please check your credentials or create an account."
 
     safe_user = {k: v for k, v in user.items() if k != "password_hash"}
     return safe_user, None
+
+
+def register_user(
+    full_name: str,
+    email: str,
+    password: str,
+    employee_id: str = "",
+    department: str = "",
+) -> tuple[dict[str, Any] | None, str | None, int]:
+    """Register a new standard user/employee account with a regular email address.
+
+    Returns (user_dict, error_message, http_status).
+    """
+    import uuid
+
+    clean_name = full_name.strip()
+    clean_email = email.strip().lower()
+    clean_emp_id = employee_id.strip() or f"USR-{uuid.uuid4().hex[:6].upper()}"
+    clean_dept = department.strip() or "General Operations"
+
+    if not clean_name or not clean_email or not password:
+        return None, "Full name, email address, and password are required.", 400
+    if "@" not in clean_email or "." not in clean_email.split("@")[-1]:
+        return None, "Please enter a valid email address.", 400
+    if len(password) < 8:
+        return None, "Password must be at least 8 characters long.", 400
+
+    pw_hash = hash_password(password)
+
+    with db_cursor(commit=True) as cursor:
+        cursor.execute(
+            "SELECT user_id FROM Users WHERE email = %s OR employee_id = %s LIMIT 1",
+            (clean_email, clean_emp_id),
+        )
+        if cursor.fetchone():
+            return None, "An account with this email or Employee ID already exists.", 409
+
+        cursor.execute(
+            """
+            INSERT INTO Users (
+                employee_id, full_name, email, password_hash,
+                department, role, account_status
+            ) VALUES (%s, %s, %s, %s, %s, 'Government Employee', 'Active')
+            """,
+            (clean_emp_id, clean_name, clean_email, pw_hash, clean_dept),
+        )
+        new_id = cursor.lastrowid
+        cursor.execute(
+            """
+            SELECT user_id, employee_id, full_name, email, department, role, account_status, created_at
+            FROM Users
+            WHERE user_id = %s
+            """,
+            (new_id,),
+        )
+        created_user = cursor.fetchone()
+
+    log_activity(new_id, f"Registered new user account ({clean_email})")
+    return created_user, None, 201
 
 
 def load_logged_in_user() -> None:

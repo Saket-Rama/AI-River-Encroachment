@@ -2,7 +2,31 @@
 
 from __future__ import annotations
 
+import os
+import subprocess
+import sys
 from pathlib import Path
+
+if __name__ == "__main__":
+    _app_dir = Path(__file__).resolve().parent
+    _venv_py = _app_dir / ".venv" / "Scripts" / "python.exe"
+    if not _venv_py.exists():
+        _venv_py = _app_dir / ".venv" / "bin" / "python"
+    if (
+        _venv_py.exists()
+        and Path(sys.executable).resolve() != _venv_py.resolve()
+        and os.environ.get("RIVERWATCH_VENV_REEXEC") != "1"
+    ):
+        _env = os.environ.copy()
+        _env["RIVERWATCH_VENV_REEXEC"] = "1"
+        raise SystemExit(
+            subprocess.call(
+                [str(_venv_py), str(Path(__file__).resolve()), *sys.argv[1:]],
+                cwd=str(_app_dir),
+                env=_env,
+            )
+        )
+    os.chdir(_app_dir)
 
 from flask import Flask, g, jsonify, render_template, request
 from flask_wtf.csrf import CSRFError
@@ -90,4 +114,5 @@ def create_app(config_object: type[Config] = Config) -> Flask:
 app = create_app()
 
 if __name__ == "__main__":
+    print("RiverWatch AI running at http://127.0.0.1:5000", flush=True)
     app.run(host="127.0.0.1", port=5000, debug=False)

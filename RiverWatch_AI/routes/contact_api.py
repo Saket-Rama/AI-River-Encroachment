@@ -1,4 +1,4 @@
-"""Government authority directory and contact submission API routes."""
+"""Authority directory and contact submission API routes."""
 
 from __future__ import annotations
 
@@ -16,35 +16,31 @@ AUTHORITY_DIRECTORY = [
         "jurisdiction": "National Command & GIS Operations",
         "officer": "Chief Hydrological Monitoring Officer",
         "phone": "1800-11-4402 (24/7 Control Room)",
-        "email": "controlroom@riverwatch-authority.gov",
     },
     {
         "division": "District Flood Response Unit — North Basin",
         "jurisdiction": "Upstream Catchments & Barrage Zones",
         "officer": "District Disaster Response Coordinator",
         "phone": "+91-11-2340-8810",
-        "email": "northbasin.sdma@riverwatch-authority.gov",
     },
     {
         "division": "Urban Riparian Encroachment Enforcement Cell",
         "jurisdiction": "Metropolitan River Corridors & Floodways",
         "officer": "Senior Revenue & GIS Survey Officer",
         "phone": "+91-11-2340-8845",
-        "email": "enforcement.gis@riverwatch-authority.gov",
     },
     {
         "division": "Lower Delta Early Warning & Evacuation Desk",
         "jurisdiction": "Downstream Floodplain & Coastal Confluence",
         "officer": "Regional Emergency Operations Director",
         "phone": "+91-11-2340-8890",
-        "email": "deltaops.ddma@riverwatch-authority.gov",
     },
 ]
 
 
 @contact_api_bp.get("/authorities")
 def get_authorities():
-    """Return official disaster-management and district authority contacts."""
+    """Return disaster-management and district authority contacts."""
     return jsonify({"authorities": AUTHORITY_DIRECTORY})
 
 
@@ -63,7 +59,7 @@ def submit_contact_inquiry():
     if not all([sender_name, sender_email, department, subject, message]):
         return jsonify({"error": "All contact fields are required."}), 400
     if "@" not in sender_email:
-        return jsonify({"error": "Please enter a valid official email address."}), 400
+        return jsonify({"error": "Please enter a valid email address."}), 400
     if urgency not in {"Standard", "Priority", "Emergency"}:
         return jsonify({"error": "Invalid urgency classification."}), 400
 

@@ -17,10 +17,28 @@ def home_page():
 
 @pages_bp.get("/login")
 def login_page():
-    """Render the secure government employee login page."""
+    """Render the user/employee sign-in and account creation page."""
     if g.get("current_user") is not None:
         return redirect(url_for("pages.analysis_page"))
-    return render_template("login.html", active_page="login", next_url=request.args.get("next", "/analysis"))
+    return render_template(
+        "login.html",
+        active_page="login",
+        initial_mode="login",
+        next_url=request.args.get("next", "/analysis"),
+    )
+
+
+@pages_bp.get("/register")
+def register_page():
+    """Render the create-account view directly."""
+    if g.get("current_user") is not None:
+        return redirect(url_for("pages.analysis_page"))
+    return render_template(
+        "login.html",
+        active_page="login",
+        initial_mode="register",
+        next_url=request.args.get("next", "/analysis"),
+    )
 
 
 @pages_bp.get("/analysis")

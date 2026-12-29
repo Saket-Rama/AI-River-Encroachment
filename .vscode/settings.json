@@ -1,0 +1,9 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}\\RiverWatch_AI\\.venv\\Scripts\\python.exe",
+  "python.terminal.activateEnvironment": true,
+  "code-runner.fileDirectoryAsCwd": true,
+  "code-runner.runInTerminal": true,
+  "code-runner.executorMap": {
+    "python": "\"${workspaceFolder}\\RiverWatch_AI\\.venv\\Scripts\\python.exe\" -u"
+  }
+}

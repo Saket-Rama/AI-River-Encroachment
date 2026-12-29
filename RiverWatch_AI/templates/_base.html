@@ -49,7 +49,7 @@
           </span>
           <button id="logoutBtn" type="button" class="btn btn--secondary btn--sm">Sign Out</button>
         {% else %}
-          <a href="{{ url_for('pages.login_page') }}" class="btn btn--primary btn--sm">Officer Sign In</a>
+          <a href="{{ url_for('pages.login_page') }}" class="btn btn--primary btn--sm">Sign In</a>
         {% endif %}
       </div>
     </div>
@@ -78,7 +78,7 @@
           </div>
           <div>
             <div class="fw-600 text-14">Governance &amp; Security</div>
-            <p class="footer__muted mt-8">Administrator-provisioned access only. All analyses require field verification prior to enforcement.</p>
+            <p class="footer__muted mt-8">Role-based access control. All analyses require field verification prior to enforcement.</p>
           </div>
         </div>
         <div class="footer__bottom">

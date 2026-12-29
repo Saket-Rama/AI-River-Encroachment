@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="csrf-token" content="{{ csrf_token() }}" />
-  <title>Employee Sign In — RiverWatch AI</title>
+  <title>Sign In &amp; Create Account — RiverWatch AI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -21,41 +21,68 @@
           <img src="{{ url_for('static', filename='images/riverwatch-logo.svg') }}" alt="RiverWatch AI Logo" width="44" height="44" />
           <span>
             RiverWatch AI
-            <span class="brand__sub">Government Geospatial Intelligence Platform</span>
+            <span class="brand__sub">Geospatial Intelligence &amp; Flood Risk Platform</span>
           </span>
         </div>
         <h1 class="login-visual__title">AI-Powered River Encroachment &amp; Flood Vulnerability Assessment</h1>
         <p class="login-visual__desc">
-          Authorized portal for disaster-management departments, hydrological survey officers, and
-          urban floodplain monitoring teams.
+          Decision-support platform for disaster-management teams, hydrological survey analysts, and
+          environmental monitoring staff.
         </p>
       </div>
       <div class="text-12 login-visual__footer">
-        Restricted Government System • Session Audited • Role-Based Access Control
+        RiverWatch AI • Session Audited • Role-Based Access Control
       </div>
     </aside>
 
     <main class="login-panel">
-      <section class="login-card" aria-labelledby="loginHeading">
+      <section class="login-card" aria-labelledby="authHeading">
         <div class="mb-24">
-          <span class="badge badge--primary">Official Employee Portal</span>
-          <h2 id="loginHeading" class="mt-12 text-24">Sign In to RiverWatch AI</h2>
-          <p class="text-14 text-secondary mt-8">
-            Access is restricted to administrator-created accounts. Public registration is disabled.
+          <span class="badge badge--primary">Account Access</span>
+          <h2 id="authHeading" class="mt-12 text-24">
+            {% if initial_mode == 'register' %}Create Account{% else %}Sign In to RiverWatch AI{% endif %}
+          </h2>
+          <p id="authSubtext" class="text-14 text-secondary mt-8">
+            Sign in with your email or create a new user account to access satellite analysis.
           </p>
         </div>
 
-        <div id="loginErrorBox" class="alert alert--error mb-16 hidden" role="alert"></div>
+        <div class="tabs" role="tablist">
+          <button
+            type="button"
+            id="tabSignInBtn"
+            class="tab-btn {% if initial_mode != 'register' %}is-active{% endif %}"
+            data-mode="login"
+          >
+            Sign In
+          </button>
+          <button
+            type="button"
+            id="tabRegisterBtn"
+            class="tab-btn {% if initial_mode == 'register' %}is-active{% endif %}"
+            data-mode="register"
+          >
+            Create Account
+          </button>
+        </div>
 
-        <form id="loginForm" data-next="{{ next_url }}" novalidate>
+        <div id="authErrorBox" class="alert alert--error mb-16 hidden" role="alert"></div>
+
+        <!-- Sign In Form -->
+        <form
+          id="loginForm"
+          data-next="{{ next_url }}"
+          class="{% if initial_mode == 'register' %}hidden{% endif %}"
+          novalidate
+        >
           <div class="form-group mb-16">
-            <label for="identifier" class="form-label">Official Email or Employee ID</label>
+            <label for="identifier" class="form-label">Email Address or Employee ID</label>
             <input
               id="identifier"
               name="identifier"
               type="text"
               class="input"
-              placeholder="e.g., officer@department.gov or EMP-104"
+              placeholder="e.g., name@example.com or EMP-104"
               autocomplete="username"
               required
             />
@@ -84,11 +111,102 @@
               <input type="checkbox" id="rememberMe" name="remember_me" />
               <span>Remember me on this workstation</span>
             </label>
-            <a href="{{ url_for('pages.contact_page') }}" class="text-12 fw-600">Need access?</a>
           </div>
 
           <button id="loginSubmitBtn" type="submit" class="btn btn--primary btn--lg btn--full">
             Sign In to Console
+          </button>
+        </form>
+
+        <!-- Create Account Form -->
+        <form
+          id="registerForm"
+          data-next="{{ next_url }}"
+          class="{% if initial_mode != 'register' %}hidden{% endif %}"
+          novalidate
+        >
+          <div class="form-group mb-12">
+            <label for="regFullName" class="form-label">Full Name *</label>
+            <input
+              id="regFullName"
+              name="full_name"
+              type="text"
+              class="input"
+              placeholder="Enter your full name"
+              autocomplete="name"
+              required
+            />
+          </div>
+
+          <div class="form-group mb-12">
+            <label for="regEmail" class="form-label">Email Address *</label>
+            <input
+              id="regEmail"
+              name="email"
+              type="email"
+              class="input"
+              placeholder="e.g., name@example.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group mb-12">
+              <label for="regEmpId" class="form-label">Employee ID (Optional)</label>
+              <input
+                id="regEmpId"
+                name="employee_id"
+                type="text"
+                class="input"
+                placeholder="Auto-assigned if blank"
+              />
+            </div>
+            <div class="form-group mb-12">
+              <label for="regDept" class="form-label">Department (Optional)</label>
+              <input
+                id="regDept"
+                name="department"
+                type="text"
+                class="input"
+                placeholder="e.g., GIS Operations"
+              />
+            </div>
+          </div>
+
+          <div class="form-group mb-12">
+            <label for="regPassword" class="form-label">Password (min 8 characters) *</label>
+            <div class="input-wrap">
+              <input
+                id="regPassword"
+                name="password"
+                type="password"
+                class="input"
+                placeholder="Create a password"
+                autocomplete="new-password"
+                required
+              />
+              <button type="button" id="toggleRegPasswordBtn" class="input-action" aria-label="Show password">
+                Show
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group mb-24">
+            <label for="regConfirmPassword" class="form-label">Confirm Password *</label>
+            <input
+              id="regConfirmPassword"
+              name="confirm_password"
+              type="password"
+              class="input"
+              placeholder="Re-enter your password"
+              autocomplete="new-password"
+              required
+            />
+          </div>
+
+          <button id="registerSubmitBtn" type="submit" class="btn btn--teal btn--lg btn--full">
+            Create Account &amp; Sign In
           </button>
         </form>
 
